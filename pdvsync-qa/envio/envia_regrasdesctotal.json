@@ -19,9 +19,9 @@
 		{
 			"TableNode": "MB4MB6",
 			"idRetaguardaPagamentoForma": "&self:oPublica['MB4MB6'][nItem]['MIH_ID']",
-			"idRetaguardaPagamentoCondicao": "&self:oPublica['MB4MB6'][nItem]['AE_FILIAL'] + self:oPublica['MB4MB6'][nItem]['ADMFIN']",
+			"idRetaguardaPagamentoCondicao": "&IIf(!Empty(self:oPublica['MB4MB6'][nItem]['ADMFIN']),self:oPublica['MB4MB6'][nItem]['AE_FILIAL'] + self:oPublica['MB4MB6'][nItem]['ADMFIN'],'')",
 			"situacao": "&IIF( self:cEvento == '2', 0, IIF( Len( self:oPublica['MEI'] ) > 0, IIF( self:oPublica['MEI'][1]['MEI_ATIVA'] == '2' .OR. self:oPublica['MB4MB6'][nItem]['DEL'] == '*', 0, 1 ), 0 ) )",
-			"idRetaguarda": "&self:oPublica['MB2_FILIAL']+self:oPublica['MB2_CODREG'] + self:oPublica['MB2_REFGRD'] + self:oPublica['MB4MB6'][nItem]['MIH_ID'] + self:oPublica['MB4MB6'][nItem]['AE_FILIAL'] + self:oPublica['MB4MB6'][nItem]['ADMFIN']"
+			"idRetaguarda": "&self:oPublica['MB2_FILIAL']+self:oPublica['MB2_CODREG'] + self:oPublica['MB2_REFGRD'] + self:oPublica['MB4MB6'][nItem]['MIH_ID'] + self:oPublica['MB4MB6'][nItem]['ADMFIN']"
 		}
 	],
 	"configPSH": {
