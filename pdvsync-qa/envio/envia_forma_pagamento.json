@@ -18,11 +18,11 @@
 	"loteOrigem": "&Self:cLote",
 	"formasPagtoCondicoes": [
 		{
-			"TableNode": "todasCondicaoPgt",
-			"idRetaguarda": "&self:oPublica['MIH_ID']+AllTrim( AllTrim(xFilial('SAE')) + StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] )",
+			"TableNode": "SAEMEN",
+			"idRetaguarda": "&self:oPublica['MIH_ID'] + IIF( Empty( self:oPublica['SAEMEN'][nItem]['ITEM'] ), self:oPublica['SAEMEN'][nItem]['FILIAL'] + self:oPublica['SAEMEN'][nItem]['CODADM'], self:oPublica['SAEMEN'][nItem]['FILIAL'] + '|' + self:oPublica['SAEMEN'][nItem]['ITEM'] + '|' + self:oPublica['SAEMEN'][nItem]['CODADM'] )",
 			"idRetaguardaFormaPagto": "&self:oPublica['MIH_ID']",
-			"idRetaguardaCondicaoPagto": "&AllTrim( AllTrim(xFilial('SAE')) + StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] )",
-			"situacao": "&IIF(AllTrim(StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] ) $ Self:oPublica['condicaoPagamento'], 1, 0)"
+			"idRetaguardaCondicaoPagto": "&IIF( Empty( self:oPublica['SAEMEN'][nItem]['ITEM'] ), self:oPublica['SAEMEN'][nItem]['FILIAL'] + self:oPublica['SAEMEN'][nItem]['CODADM'], self:oPublica['SAEMEN'][nItem]['FILIAL'] + '|' + self:oPublica['SAEMEN'][nItem]['ITEM'] + '|' + self:oPublica['SAEMEN'][nItem]['CODADM'] )",
+			"situacao": "&IIF( Empty( self:oPublica['SAEMEN'][nItem]['DEL'] ), 1, 0)"
 		}
 	],
 	"formasPagtoDadosComplementares": [
@@ -55,7 +55,7 @@
 		}
 	],
 	"configPSH": {
-		"Version": 5.0,
+		"Version": "5.1",
 		"cargaInicial": false
 	}
 }
