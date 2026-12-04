@@ -137,7 +137,7 @@
 					{
 						"alias": "conteudo",
 						"json_path": "$.ComponentContent",
-						"type": "VARCHAR(5)",
+						"type": "BIT",
 						"extract_field": true,
 						"logic_operation": {
 							"type": "CASE",
@@ -166,15 +166,7 @@
 					"operator": "EQUALS",
 					"compare_value": "consultaLimite"
 				}
-			},
-			"transformations": [
-				{
-					"function": "COALESCE",
-					"params": {
-						"fallback_value": false
-					}
-				}
-			]
+			}
 		},
 		{
 			"description": "idRetaguardaFormaPagTroco",
@@ -482,7 +474,7 @@
 				],
 				"filters": {
 					"is_json_extract": true,
-					"column": "SAE.AE_COD",
+					"column": "TRIM(SAE.AE_COD)",
 					"operator": "IN",
 					"compare_value": {
 						"source_column": "MIH.MIH_CONFIG",
@@ -496,7 +488,7 @@
 							{
 								"alias": "conteudo",
 								"json_path": "$.ComponentContent",
-								"type": "VARCHAR(30)",
+								"type": "VARCHAR(4000)",
 								"extract_field": true
 							}
 						],
@@ -602,7 +594,15 @@
 					{
 						"alias": "ordem",
 						"is_physical": false,
-						"db_function": "ROW_NUMBER() OVER (PARTITION BY MIH.MIH_ID ORDER BY MIHCOMP.MIH_ID)"
+						"is_row_number": true,
+						"row_number_config": {
+							"partition_by": [
+								"MIH.MIH_ID"
+							],
+							"order_by": [
+								"MIHCOMP.MIH_ID"
+							]
+						}
 					}
 				],
 				"filters": {
@@ -615,7 +615,7 @@
 						},
 						{
 							"is_json_extract": true,
-							"column": "MIHCOMP.MIH_ID",
+							"column": "TRIM(MIHCOMP.MIH_ID)",
 							"operator": "IN",
 							"compare_value": {
 								"source_column": "MIH.MIH_CONFIG",
@@ -629,7 +629,7 @@
 									{
 										"alias": "conteudo",
 										"json_path": "$.ComponentContent",
-										"type": "VARCHAR(50)",
+										"type": "VARCHAR(100)",
 										"extract_field": true,
 										"transformations": [
 											{
