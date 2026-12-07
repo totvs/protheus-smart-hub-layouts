@@ -176,7 +176,7 @@
 					"F3": "{|| LjCadAuxF3('LJF3MU', '', '1', {'DA0_FILIAL+DA0_CODTAB', 'DA0_DESCRI', 'Tabelas de Preço'}, .T.)}",
 					"Required": false,
 					"Picture": null,
-					"Valid": "LjAuxMsg( !empty( posicione('DA0', 1, xValor, 'DA0_CODTAB') ), 'tabelaPreco', 'M1')",
+					"Valid": "empty(xValor) .or. LjAuxMsg( !empty( posicione('DA0', 1, xValor, 'DA0_CODTAB') ), 'tabelaPreco', 'M1')",
 					"CanChange": true,
 					"Trigger": null,
 					"Messages": [
@@ -191,5 +191,5 @@
 			"ComponentContent": ""
 		}
 	],
-	"LayoutVersion": 2.0
+	"LayoutVersion": 3.0
 }
