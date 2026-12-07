@@ -219,7 +219,7 @@
 					"Order": "08",
 					"List": null,
 					"Size": 254,
-					"F3": "{|| LjCadAuxF3('LJF3MU', '', '1', {'AE_COD', 'AE_DESC', 'Condições de Pagamento'})}",
+					"F3": "{|| LjCadAuxF3('LJF3MU', '', '1', {'AE_FILIAL+AE_COD', 'AE_DESC', 'Condições de Pagamento'})}",
 					"Trigger": null,
 					"Required": false,
 					"Picture": "@S20!",
@@ -506,5 +506,5 @@
 			}
 		]
 	},
-	"LayoutVersion": 7.0
+	"LayoutVersion": 7.1
 }
