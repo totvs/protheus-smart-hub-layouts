@@ -8,8 +8,8 @@
 	"tipoDadoComplementar": 0,
 	"condicoesPagtoOperadoras": [
 		{
-			"idRetaguarda": "&self:oPublica['MEN_FILIAL'] + self:oPublica['MEN_CODADM']",
-			"idRetaguardaCondicaoPagto": "&self:oPublica['MEN_FILIAL'] + self:oPublica['MEN_CODADM']",
+			"idRetaguarda": "&self:oPublica['MEN_FILIAL'] + '|' + self:oPublica['MEN_ITEM'] + '|' + self:oPublica['MEN_CODADM']",
+			"idRetaguardaCondicaoPagto": "&self:oPublica['MEN_FILIAL'] + '|' + self:oPublica['MEN_ITEM'] + '|' + self:oPublica['MEN_CODADM']",
 			"idRetaguardaOperadora": "&self:oPublica['MEN_FILIAL'] + self:oPublica['MEN_CODADM']",
 			"situacao": "&IIF(self:cEvento == '1', 1, 0)"
 		}
@@ -22,7 +22,7 @@
 	"idProprietario": "&LjRetComp()",
 	"loteOrigem": "&self:cLote",
 	"configPSH": {
-		"Version": 4.0,
+		"Version": 4.1,
 		"cargaInicial": false
 	}
 }
