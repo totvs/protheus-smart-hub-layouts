@@ -12,21 +12,21 @@
 	"dadoComplementarDescricao": "",
 	"condicoesPagtoOperadoras": [
 		{
-			"idRetaguarda": "&self:oPublica['AE_FILIAL'] + self:oPublica['AE_COD']",
-			"idRetaguardaCondicaoPagto": "&self:oPublica['AE_FILIAL'] + self:oPublica['AE_COD']",
-			"idRetaguardaOperadora": "&self:oPublica['AE_FILIAL'] + self:oPublica['AE_COD']",
+			"idRetaguarda": "&RTrim( self:oPublica['AE_FILIAL'] ) + self:oPublica['AE_COD']",
+			"idRetaguardaCondicaoPagto": "&RTrim( self:oPublica['AE_FILIAL'] ) + self:oPublica['AE_COD']",
+			"idRetaguardaOperadora": "&RTrim( self:oPublica['AE_FILIAL'] ) + self:oPublica['AE_COD']",
 			"situacao": "&IIF(self:cEvento == '1', 1, 0)"
 		}
 	],
 	"sequencial": 0,
 	"idInquilino": "&self:oConfAssin['inquilino']",
-	"idRetaguarda": "&self:oPublica['AE_FILIAL'] + self:oPublica['AE_COD']",
+	"idRetaguarda": "&RTrim( self:oPublica['AE_FILIAL'] ) + self:oPublica['AE_COD']",
 	"dataAtualizacao": "&FwTimeStamp(6)",
 	"dataCadastro": "&FwTimeStamp(6)",
 	"idProprietario": "&LjRetComp()",
 	"loteOrigem": "&self:cLote",
 	"configPSH": {
-		"Version": "4.3",
+		"Version": "4.4",
 		"cargaInicial": false
 	}
 }
