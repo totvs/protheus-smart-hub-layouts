@@ -95,50 +95,6 @@
 			}
 		},
 		{
-			"description": "incentivado",
-			"alias": "incentivado",
-			"exist_field": {
-				"table_name": "DKE",
-				"field_name": "DKE_PDVPRI",
-				"fallback_value": "0"
-			},
-			"is_physical": false,
-			"is_posicione": true,
-			"posicione_config": {
-				"target_table": "DKE",
-				"target_alias": "DKE",
-				"target_column": "DKE.DKE_PDVPRI",
-				"match_filter": {
-					"logic": "AND",
-					"conditions": [
-						{
-							"column": "DKE.DKE_FILIAL",
-							"operator": "EQUALS",
-							"compare_value": "SA2.A2_FILIAL",
-							"value_type": "COLUMN"
-						},
-						{
-							"column": "DKE.DKE_COD",
-							"operator": "EQUALS",
-							"compare_value": "SA2.A2_COD",
-							"value_type": "COLUMN"
-						},
-						{
-							"column": "DKE.DKE_LOJA",
-							"operator": "EQUALS",
-							"compare_value": "SA2.A2_LOJA",
-							"value_type": "COLUMN"
-						}
-					]
-				}
-			},
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
-		},
-		{
 			"description": "IdProprietario",
 			"alias": "IdProprietario",
 			"is_physical": false,
