@@ -37,8 +37,8 @@
 			]
 		},
 		{
-			"description": "nome",
-			"alias": "nome",
+			"description": "idExterno",
+			"alias": "idExterno",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -59,39 +59,7 @@
 				"filters": {
 					"column": "campo",
 					"operator": "EQUALS",
-					"compare_value": "nome"
-				}
-			},
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
-		},
-		{
-			"description": "tipo",
-			"alias": "tipo",
-			"is_json_extract": true,
-			"json_extract_config": {
-				"source_column": "MIH_CONFIG",
-				"root_path": "$.Components",
-				"fields": [
-					{
-						"alias": "campo",
-						"json_path": "$.IdComponent",
-						"type": "VARCHAR(20)"
-					},
-					{
-						"alias": "conteudo",
-						"json_path": "$.ComponentContent",
-						"type": "VARCHAR(50)",
-						"extract_field": true
-					}
-				],
-				"filters": {
-					"column": "campo",
-					"operator": "EQUALS",
-					"compare_value": "tipo"
+					"compare_value": "idExterno"
 				}
 			},
 			"transformations": [
