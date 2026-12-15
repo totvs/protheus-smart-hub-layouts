@@ -5,8 +5,8 @@
 	},
 	"fields": [
 		{
-			"description": "idRetaguardaPerfil",
-			"alias": "idRetaguardaPerfil",
+			"description": "Perfil",
+			"alias": "Perfil",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -29,7 +29,12 @@
 					"operator": "EQUALS",
 					"compare_value": "perfil"
 				}
-			}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
 		},
 		{
 			"description": "nome",
@@ -56,7 +61,12 @@
 					"operator": "EQUALS",
 					"compare_value": "nome"
 				}
-			}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
 		},
 		{
 			"description": "cpf",
@@ -83,7 +93,12 @@
 					"operator": "EQUALS",
 					"compare_value": "cpf"
 				}
-			}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
 		},
 		{
 			"description": "login",
@@ -110,7 +125,12 @@
 					"operator": "EQUALS",
 					"compare_value": "login"
 				}
-			}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
 		},
 		{
 			"description": "senha",
@@ -137,7 +157,12 @@
 					"operator": "EQUALS",
 					"compare_value": "senha"
 				}
-			}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
 		},
 		{
 			"description": "senhaCriptografada",
@@ -167,6 +192,156 @@
 			}
 		},
 		{
+			"description": "Banco",
+			"alias": "Banco",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "banco"
+				}
+			}
+		},
+		{
+			"description": "Agencia",
+			"alias": "Agencia",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "agencia"
+				}
+			}
+		},
+		{
+			"description": "Conta",
+			"alias": "Conta",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "conta"
+				}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "Filial",
+			"alias": "Filial",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "IDFilialProtheus"
+				}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "Vendedor",
+			"alias": "Vendedor",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "vendedor"
+				}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
 			"description": "administrador",
 			"alias": "administrador",
 			"is_json_extract": true,
@@ -194,25 +369,8 @@
 			}
 		},
 		{
-			"description": "sequencial",
-			"alias": "sequencial",
-			"is_constant": true,
-			"static_value": 0
-		},
-		{
 			"description": "id",
 			"alias": "id",
-			"is_physical": true,
-			"column_name": "MIH.MIH_ID",
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
-		},
-		{
-			"description": "idRetaguarda",
-			"alias": "idRetaguarda",
 			"is_physical": true,
 			"column_name": "MIH.MIH_ID",
 			"transformations": [
@@ -232,6 +390,12 @@
 			"alias": "dataCadastro",
 			"is_physical": true,
 			"column_name": "MIH.MIH_DATINC"
+		},
+		{
+			"description": "Ativo",
+			"alias": "Ativo",
+			"is_physical": true,
+			"column_name": "MIH.MIH_ATIVO"
 		},
 		{
 			"alias": "situacao",
