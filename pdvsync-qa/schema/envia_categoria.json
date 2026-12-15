@@ -5,40 +5,22 @@
 	},
 	"fields": [
 		{
-			"description": "idRetaguarda",
-			"alias": "idRetaguarda",
-			"is_physical": true,
-			"logic_operation": {
-				"type": "CONCAT",
-				"parts": [
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(ACU.ACU_FILIAL)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(ACU.ACU_COD)"
-					}
-				]
-			}
+			"description": "Filial",
+			"alias": "Filial",
+			"column_name": "ACU_FILIAL",
+			"is_physical": true
 		},
 		{
-			"description": "idRetaguardaPai",
-			"alias": "idRetaguardaPai",
-			"is_physical": true,
-			"logic_operation": {
-				"type": "CONCAT",
-				"parts": [
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(ACU.ACU_FILIAL)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(ACU.ACU_CODPAI)"
-					}
-				]
-			}
+			"description": "Categoria",
+			"alias": "Categoria",
+			"column_name": "ACU_COD",
+			"is_physical": true
+		},
+		{
+			"description": "CategSuperior",
+			"alias": "CategSuperior",
+			"column_name": "ACU_CODPAI",
+			"is_physical": true
 		},
 		{
 			"description": "descricao",
@@ -52,26 +34,10 @@
 			]
 		},
 		{
-			"description": "nome",
-			"alias": "nome",
-			"column_name": "ACU_DESC",
-			"is_physical": true,
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
-		},
-		{
-			"description": "sigla",
-			"alias": "sigla",
-			"column_name": "ACU_DESC",
-			"is_physical": true,
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
+			"description": "CategBloqueada",
+			"alias": "CategBloqueada",
+			"column_name": "ACU_MSBLQL",
+			"is_physical": true
 		},
 		{
 			"alias": "situacao",
