@@ -5,8 +5,8 @@
 	},
 	"fields": [
 		{
-			"description": "idRetaguarda",
-			"alias": "idRetaguarda",
+			"description": "Parametro",
+			"alias": "Parametro",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -37,8 +37,8 @@
 			]
 		},
 		{
-			"description": "idExterno",
-			"alias": "idExterno",
+			"description": "Identificador",
+			"alias": "Identificador",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -69,8 +69,8 @@
 			]
 		},
 		{
-			"description": "valor",
-			"alias": "valor",
+			"description": "Valor",
+			"alias": "Valor",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -99,6 +99,35 @@
 					"function": "TRIM"
 				}
 			]
+		},
+		{
+			"description": "id",
+			"alias": "id",
+			"is_physical": true,
+			"column_name": "MIH.MIH_ID",
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "dataAtualizacao",
+			"alias": "dataAtualizacao",
+			"is_physical": true,
+			"column_name": "MIH.MIH_DATALT"
+		},
+		{
+			"description": "dataCadastro",
+			"alias": "dataCadastro",
+			"is_physical": true,
+			"column_name": "MIH.MIH_DATINC"
+		},
+		{
+			"description": "Ativo",
+			"alias": "Ativo",
+			"is_physical": true,
+			"column_name": "MIH.MIH_ATIVO"
 		},
 		{
 			"alias": "situacao",
