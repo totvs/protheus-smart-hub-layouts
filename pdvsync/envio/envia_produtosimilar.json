@@ -1,0 +1,13 @@
+{
+	"idRetaguarda": "&RTrim( self:oPublica['MFY_FILIAL'] ) + RTrim( self:oPublica['MFY_FILPRO'] ) + self:oPublica['MFY_CODPRO']",
+	"idRetaguardaProduto": "&RTrim( self:oPublica['MFY_FILPRO'] ) + self:oPublica['MFY_CODPRO']",			
+	"idGrupoSimilar": "&self:oPublica['MFY_CODGRP']",		 
+	"situacao": "&IIF(self:cEvento == '2', 0, 1)",
+	"loteOrigem": "&self:cLote",
+	"idProprietario": "&LjRetComp()",
+	"idInquilino": "&self:oConfAssin['inquilino']",
+	"configPSH": {
+		"Version": "1.4",
+		"cargaInicial": false
+	}
+}
