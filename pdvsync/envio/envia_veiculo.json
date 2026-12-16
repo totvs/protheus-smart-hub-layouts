@@ -1,0 +1,13 @@
+{
+	"idRetaguarda": "&self:oPublica['ME6_FILIAL'] + self:oPublica['ME6_CODVEI']", 
+	"situacao": "&IIF(self:cEvento == '2', 0, 1)",
+	"idRetaguardaMontadoraVeiculo": "&self:oPublica['ME6_FILIAL']+self:oPublica['ME6_CODMON']",  
+	"nome": "&self:oPublica['ME6_NOME']",
+	"loteOrigem": "&self:cLote",	
+	"idProprietario": "&LjRetComp()",
+	"idInquilino": "&self:oConfAssin['inquilino']",
+	"configPSH": {
+		"Version": 1.1,
+		"cargaInicial": false
+	}
+}
