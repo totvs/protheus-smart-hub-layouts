@@ -5,15 +5,33 @@
 	},
 	"fields": [
 		{
-			"description": "idRetaguarda",
-			"alias": "idRetaguarda",
+			"description": "filial",
+			"alias": "filial",
+			"column_name": "ACY_FILIAL",
+			"is_physical": true
+		},
+		{
+			"description": "grupo",
+			"alias": "grupo",
 			"column_name": "ACY_GRPVEN",
+			"is_physical": true
+		},
+		{
+			"description": "descricao",
+			"alias": "descricao",
+			"column_name": "ACY_DESCRI",
 			"is_physical": true,
 			"transformations": [
 				{
 					"function": "TRIM"
 				}
 			]
+		},
+		{
+			"description": "idRetaguarda",
+			"alias": "idRetaguarda",
+			"column_name": "ACY_GRPVEN",
+			"is_physical": true
 		},
 		{
 			"description": "idRetaguardaGrupo",
