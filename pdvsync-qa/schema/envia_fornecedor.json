@@ -5,59 +5,22 @@
 	},
 	"fields": [
 		{
-			"description": "idRetaguarda",
-			"alias": "idRetaguarda",
-			"is_physical": true,
-			"logic_operation": {
-				"type": "CONCAT",
-				"parts": [
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_FILIAL)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_COD)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_LOJA)"
-					}
-				]
-			}
+			"description": "filial",
+			"alias": "filial",
+			"column_name": "A2_FILIAL",
+			"is_physical": true
 		},
 		{
 			"description": "codigo",
 			"alias": "codigo",
-			"is_physical": true,
-			"logic_operation": {
-				"type": "CONCAT",
-				"parts": [
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_FILIAL)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_COD)"
-					},
-					{
-						"value_type": "COLUMN",
-						"value": "TRIM(SA2.A2_LOJA)"
-					}
-				]
-			}
+			"column_name": "A2_COD",
+			"is_physical": true
 		},
 		{
-			"description": "nomeFantasia",
-			"alias": "nomeFantasia",
-			"column_name": "A2_NREDUZ",
-			"is_physical": true,
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
+			"description": "loja",
+			"alias": "loja",
+			"column_name": "A2_LOJA",
+			"is_physical": true
 		},
 		{
 			"description": "razaoSocial",
@@ -69,6 +32,95 @@
 					"function": "TRIM"
 				}
 			]
+		},
+		{
+			"description": "nFantasia",
+			"alias": "nFantasia",
+			"column_name": "A2_NREDUZ",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "endereco",
+			"alias": "endereco",
+			"column_name": "A2_END",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "bairro",
+			"alias": "bairro",
+			"column_name": "A2_BAIRRO",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "estado",
+			"alias": "estado",
+			"column_name": "A2_EST",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "municipio",
+			"alias": "municipio",
+			"column_name": "A2_MUN",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "cep",
+			"alias": "cep",
+			"column_name": "A2_CEP",
+			"is_physical": true
+		},
+		{
+			"description": "tipo",
+			"alias": "tipo",
+			"column_name": "A2_TIPO",
+			"is_physical": true
+		},
+		{
+			"description": "idRetaguarda",
+			"alias": "idRetaguarda",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CONCAT",
+				"parts": [
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_FILIAL)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_COD)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_LOJA)"
+					}
+				]
+			}
 		},
 		{
 			"alias": "situacao",
