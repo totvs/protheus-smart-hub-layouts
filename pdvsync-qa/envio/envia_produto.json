@@ -24,7 +24,7 @@
 	"pesobruto": "&self:oPublica['B1_PESBRU']",
 	"codigoAnp": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODANP') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0, allTrim(self:oPublica['D4Z'][1]['D4Z_CODANP']), '')",
 	"descricaoAnp": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODANP') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0 .And. !Empty(self:oPublica['D4Z'][1]['D4Z_CODANP']) .And. FwAliasInDic('DHH'), allTrim(Posicione('DHH', 1, xFilial('DHH') + PadR(self:oPublica['D4Z'][1]['D4Z_CODANP'],TamSX3('DHH_CODIGO')[1]), 'DHH_PRODES')), '')",
-	"controlaLote": "&Eval({|| cFilAnt := FwXFilial('SB1',self:oPublica['B1_FILIAL'],'E','E','E'),rastro(self:oPublica['B1_COD'], 'L')})",
+	"controlaLote": "&rastro(self:oPublica['B1_COD'], 'L')",
 	"idRetaguardaMarcaProduto": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODMAR') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0, RTrim( self:oPublica['D4Z'][1]['D4Z_FILIAL'] ) + RTrim( self:oPublica['D4Z'][1]['D4Z_CODMAR'] ), '')",
 	"incentivado": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_PDVPRI') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0 .And. self:oPublica['D4Z'][1]['D4Z_PDVPRI'] == '1', .T., .F.)",
 	"idRetaguardaFabricante": "&IIF(self:oPublica:hasProperty('MG1') .AND. Len( self:oPublica['MG1'] ) > 0 , self:oPublica['MG1'][1]['MG1_FILFAB']+self:oPublica['MG1'][1]['MG1_CODFAB']+self:oPublica['MG1'][1]['MG1_LOJFAB'], '')",
