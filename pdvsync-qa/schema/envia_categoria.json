@@ -5,20 +5,20 @@
 	},
 	"fields": [
 		{
-			"description": "Filial",
-			"alias": "Filial",
+			"description": "filial",
+			"alias": "filial",
 			"column_name": "ACU_FILIAL",
 			"is_physical": true
 		},
 		{
-			"description": "Categoria",
-			"alias": "Categoria",
+			"description": "categoria",
+			"alias": "categoria",
 			"column_name": "ACU_COD",
 			"is_physical": true
 		},
 		{
-			"description": "CategSuperior",
-			"alias": "CategSuperior",
+			"description": "catsuperior",
+			"alias": "catsuperior",
 			"column_name": "ACU_CODPAI",
 			"is_physical": true
 		},
@@ -34,10 +34,46 @@
 			]
 		},
 		{
-			"description": "CategBloqueada",
-			"alias": "CategBloqueada",
+			"description": "status",
+			"alias": "status",
 			"column_name": "ACU_MSBLQL",
 			"is_physical": true
+		},
+		{
+			"description": "idRetaguarda",
+			"alias": "idRetaguarda",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CONCAT",
+				"parts": [
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(ACU.ACU_FILIAL)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(ACU.ACU_COD)"
+					}
+				]
+			}
+		},
+		{
+			"description": "idRetaguardaPai",
+			"alias": "idRetaguardaPai",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CONCAT",
+				"parts": [
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(ACU.ACU_FILIAL)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(ACU.ACU_CODPAI)"
+					}
+				]
+			}
 		},
 		{
 			"alias": "situacao",
