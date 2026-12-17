@@ -7,7 +7,7 @@
 		{
 			"description": "idRetaguarda",
 			"alias": "idRetaguarda",
-			"is_physical": true,
+			"is_physical": false,
 			"logic_operation": {
 				"type": "CONCAT",
 				"parts": [
@@ -23,6 +23,18 @@
 			}
 		},
 		{
+			"description": "filial",
+			"alias": "filial",
+			"column_name": "MBQ_FILIAL",
+			"is_physical": true
+		},
+		{
+			"description": "codigo",
+			"alias": "codigo",
+			"column_name": "MBQ_CODVEP",
+			"is_physical": true
+		},
+		{
 			"description": "descricao",
 			"alias": "descricao",
 			"column_name": "MBQ_DSCVEP",
@@ -32,12 +44,6 @@
 					"function": "TRIM"
 				}
 			]
-		},
-		{
-			"description": "tipo",
-			"alias": "tipo",
-			"is_constant": true,
-			"static_value": 9
 		},
 		{
 			"alias": "situacao",
