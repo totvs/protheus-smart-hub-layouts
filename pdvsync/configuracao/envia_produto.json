@@ -1,14 +1,14 @@
 {
-	"url": "https://pdvsync.varejo.totvs.com.br/produto/api/retaguarda/v3/produtos",
+	"url": "https://pdvsync.varejo.totvs.com.br/api/retaguarda/v3/dadosdinamicos/down/12/2",
 	"codigotipo": "12",
 	"descricaotipo": "Produto",
 	"qtdereenvio": [
-		0.1,
-		0.3,
-		1
+		1,
+		3,
+		9
 	],
 	"qtdEnvio": 100,
 	"configPSH": {
-		"Version": 3.1
+		"Version": "4.0"
 	}
 }
