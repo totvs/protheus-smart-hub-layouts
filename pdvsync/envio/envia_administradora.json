@@ -12,7 +12,11 @@
 	"idProprietario": "&LjRetComp()",
 	"loteOrigem": "&self:cLote",
 	"configPSH": {
-		"Version": "2.1",
-		"cargaInicial": false
+		"Version": 5.1,
+		"cargaInicial": false,
+		"camposExigidos": [
+			"AE_PARCATE",
+			"AE_PARCDE"
+		]
 	}
 }
