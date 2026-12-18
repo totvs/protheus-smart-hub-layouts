@@ -1,4 +1,9 @@
 {
+	"idInquilino": "&self:oConfAssin['inquilino']",
+	"idRetaguarda": "&self:oPublica['B1_COD']",
+	"idRetaguardaProdutoGrupo": "&self:oPublica['B1_FILIAL']+self:oPublica['B1_GRUPO']",
+	"idProprietario": "&LjRetComp()",
+	"loteOrigem": "&Self:cLote",
 	"descricao": "&self:oPublica['B1_DESC']",
 	"unidadeMedida": "&self:oPublica['B1_UM']",
 	"descontoMaximo": "99",
@@ -17,6 +22,13 @@
 	"cest": "&self:oPublica['B1_CEST']",
 	"pesoliquido": "&self:oPublica['B1_PESO']",
 	"pesobruto": "&self:oPublica['B1_PESBRU']",
+	"codigoAnp": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODANP') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0, allTrim(self:oPublica['D4Z'][1]['D4Z_CODANP']), '')",
+	"descricaoAnp": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODANP') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0 .And. !Empty(self:oPublica['D4Z'][1]['D4Z_CODANP']) .And. FwAliasInDic('DHH'), allTrim(Posicione('DHH', 1, xFilial('DHH') + PadR(self:oPublica['D4Z'][1]['D4Z_CODANP'],TamSX3('DHH_CODIGO')[1]), 'DHH_PRODES')), '')",
+	"controlaLote": "&rastro(self:oPublica['B1_COD'], 'L')",
+	"idRetaguardaMarcaProduto": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_CODMAR') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0, RTrim( self:oPublica['D4Z'][1]['D4Z_FILIAL'] ) + RTrim( self:oPublica['D4Z'][1]['D4Z_CODMAR'] ), '')",
+	"incentivado": "&IIF( FwAliasInDic('D4Z') .And. D4Z->( columnPos('D4Z_PDVPRI') ) > 0 .And. Len( self:oPublica['D4Z'] ) > 0 .And. self:oPublica['D4Z'][1]['D4Z_PDVPRI'] == '1', .T., .F.)",
+	"idRetaguardaFabricante": "&IIF(self:oPublica:hasProperty('MG1') .AND. Len( self:oPublica['MG1'] ) > 0 , self:oPublica['MG1'][1]['MG1_FILFAB']+self:oPublica['MG1'][1]['MG1_CODFAB']+self:oPublica['MG1'][1]['MG1_LOJFAB'], '')",
+	"volume": "&IIF(Len(self:oPublica['SB5']) > 0, self:oPublica['SB5'][1]['B5_COMPR'] * self:oPublica['SB5'][1]['B5_ALTURA'] * self:oPublica['SB5'][1]['B5_LARG'],0)",
 	"produtoKits": [
 		{
 			"TableNode": "MEV",
@@ -58,20 +70,31 @@
 	],
 	"ncms": [
 		{
-			"idRetaguarda": "&self:oPublica['B1_POSIPI'] + self:oPublica['B1_EX_NCM']",
+			"idRetaguarda": "&RTrim( self:oPublica['B1_POSIPI'] ) + RTrim( self:oPublica['B1_EX_NCM'] )",
 			"IdProprietario": "&LjRetComp()"
 		}
 	],
-	"id": "&self:oPublica['B1_COD']",
-	"idInquilino": "&self:oConfAssin['inquilino']",
-	"idRetaguarda": "&self:oPublica['B1_COD']",
-	"dataAtualizacao": "&FwTimeStamp(6)",
-	"dataCadastro": "&FwTimeStamp(6)",
-	"idProprietario": "&LjRetComp()",
-	"loteOrigem": "&Self:cLote",
-	"controlaLote": "&rastro(self:oPublica['B1_COD'], 'L')",
+	"codigosProduto": [
+		{
+			"TableNode": "MGH",
+			"codigo": "&self:oPublica['MGH'][nItem]['MGH_CODREF']",
+			"descricao": "&Left( AllTrim( Posicione( 'SA2', 1, PadR( self:oPublica['MGH'][nItem]['MGH_FILFAB'], TamSX3('A2_FILIAL')[1])+PadR( self:oPublica['MGH'][nItem]['MGH_CODFAB'],TamSX3('A2_COD')[1])+self:oPublica['MGH'][nItem]['MGH_LOJFAB'], 'A2_NOME' ) ), 200 )",
+			"idRetaguarda": "&self:oPublica['MGH'][nItem]['MGH_FILIAL'] + self:oPublica['MGH'][nItem]['MGH_ID']",
+			"situacao": "&IIF(self:oPublica['MGH'][nItem]['D_E_L_E_T_'] == '*' .or. self:cEvento == '2', 0, 1)"
+		}
+	],
+	"associacaoProdutosClassificacao": [
+		{
+			"TableNode": "ACV",
+			"idRetaguarda": "&self:oPublica['ACV'][nItem]['ACV_FILIAL'] + self:oPublica['ACV'][nItem]['ACV_CATEGO'] + self:oPublica['B1_COD']",
+			"idRetaguardaClassificacaoProduto": "&self:oPublica['ACV'][nItem]['ACV_FILIAL'] + self:oPublica['ACV'][nItem]['ACV_CATEGO']",
+			"idRetaguardaProduto": "&self:oPublica['B1_COD']",
+			"ordem": "&nItem",
+			"situacao": "&IIF(self:oPublica['ACV'][nItem]['D_E_L_E_T_'] == '*' .OR. self:cEvento == '2', 0, 1)"
+		}
+	],
 	"configPSH": {
-		"Version": 3.2,
+		"Version": 6.4,
 		"cargaInicial": false
 	}
 }
