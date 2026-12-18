@@ -469,5 +469,10 @@
 			}
 		}
 	],
-	"view_deleted": false
+	"view_deleted": false,
+	"filters": {
+		"column": "MIH.MIH_TIPCAD",
+		"operator": "EQUALS",
+		"compare_value": "OPERADOR DE LOJA"
+	}
 }
