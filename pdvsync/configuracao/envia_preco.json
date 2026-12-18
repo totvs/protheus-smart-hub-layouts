@@ -1,14 +1,9 @@
 {
-	"url": "https://pdvsync.varejo.totvs.com.br/preco/api/retaguarda/v3/precos",
+	"url": "https://pdvsync.varejo.totvs.com.br/api/retaguarda/v3/dadosdinamicos/down/13/2",
 	"codigotipo": "13",
 	"descricaotipo": "Preco",
-	"qtdereenvio": [
-		0.1,
-		0.5,
-		1
-	],
 	"qtdEnvio": 100,
 	"configPSH": {
-		"Version": "2.2"
+		"Version": 4.0
 	}
 }
