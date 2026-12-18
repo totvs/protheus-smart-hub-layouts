@@ -2,6 +2,7 @@
 	"descricao": "&self:oPublica['descricao']",
 	"descricaoFiscal": "&self:oPublica['descricaofiscal']",
 	"permiteTroco": "&IIF(self:oPublica['permitetroco'] == .T., 1,0)",
+	"utilizaLimiteCredito":"&IIF(self:oPublica['consultaLimite'] == '1', .T.,.F.)",
 	"idRetaguardaFormaPagTroco": "&self:oPublica['idFormaPagamentoTroco']",
 	"valorMinimoAceito": "&cValtoChar(self:oPublica['valorminimoaceito'])",
 	"codigoSistemaExterno": "&self:oPublica['MIH_ID']",
@@ -17,11 +18,11 @@
 	"loteOrigem": "&Self:cLote",
 	"formasPagtoCondicoes": [
 		{
-			"TableNode": "todasCondicaoPgt",
-			"idRetaguarda": "&self:oPublica['MIH_ID']+AllTrim( AllTrim(xFilial('SAE')) + StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] )",
+			"TableNode": "SAEMEN",
+			"idRetaguarda": "&self:oPublica['MIH_ID'] + IIF( Empty( self:oPublica['SAEMEN'][nItem]['ITEM'] ), self:oPublica['SAEMEN'][nItem]['FILIAL'] + self:oPublica['SAEMEN'][nItem]['CODADM'], self:oPublica['SAEMEN'][nItem]['FILIAL'] + '|' + self:oPublica['SAEMEN'][nItem]['ITEM'] + '|' + self:oPublica['SAEMEN'][nItem]['CODADM'] )",
 			"idRetaguardaFormaPagto": "&self:oPublica['MIH_ID']",
-			"idRetaguardaCondicaoPagto": "&AllTrim( AllTrim(xFilial('SAE')) + StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] )",
-			"situacao": "&IIF(AllTrim(StrTokArr(Self:oPublica['todasCondicaoPgt'], ';')[nItem] ) $ Self:oPublica['condicaoPagamento'], 1, 0)"
+			"idRetaguardaCondicaoPagto": "&IIF( Empty( self:oPublica['SAEMEN'][nItem]['ITEM'] ), self:oPublica['SAEMEN'][nItem]['FILIAL'] + self:oPublica['SAEMEN'][nItem]['CODADM'], self:oPublica['SAEMEN'][nItem]['FILIAL'] + '|' + self:oPublica['SAEMEN'][nItem]['ITEM'] + '|' + self:oPublica['SAEMEN'][nItem]['CODADM'] )",
+			"situacao": "&IIF( Empty( self:oPublica['SAEMEN'][nItem]['DEL'] ), 1, 0)"
 		}
 	],
 	"formasPagtoDadosComplementares": [
@@ -36,9 +37,10 @@
 	],
 	"formaPagtoModeloFiscal": [
 		{
-			"idRetaguarda": "&self:oPublica['MIH_ID']+self:oPublica['idModelo']",
+			"TableNode": "listModeloFiscal",
+			"idRetaguarda": "&self:oPublica['MIH_ID']+self:oPublica['idModelo']+StrTokArr(Self:oPublica['listModeloFiscal'], ';')[nItem]",
 			"idRetaguardaFormaPagto": "&self:oPublica['MIH_ID']",
-			"modeloFiscal": "&self:oPublica['modeloFiscal']",
+			"modeloFiscal": "&StrTokArr(Self:oPublica['listModeloFiscal'], ';')[nItem]",
 			"codigoFiscal": "&self:oPublica['codigoFiscal']",
 			"descricaoFiscal": "&self:oPublica['descricaoFiscal']",
 			"situacao": "&IIF(self:oPublica['MIH_ATIVO'] == '1' .and. self:cEvento == '1', 1, 0)"
@@ -53,7 +55,7 @@
 		}
 	],
 	"configPSH": {
-		"Version": "3.0",
+		"Version": "5.1",
 		"cargaInicial": false
 	}
 }
