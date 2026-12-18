@@ -5,8 +5,35 @@
 	},
 	"fields": [
 		{
-			"description": "Parametro",
-			"alias": "Parametro",
+			"description": "filial",
+			"alias": "filial",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"source_column": "MIH_CONFIG",
+				"root_path": "$.Components",
+				"fields": [
+					{
+						"alias": "campo",
+						"json_path": "$.IdComponent",
+						"type": "VARCHAR(20)"
+					},
+					{
+						"alias": "conteudo",
+						"json_path": "$.ComponentContent",
+						"type": "VARCHAR(50)",
+						"extract_field": true
+					}
+				],
+				"filters": {
+					"column": "campo",
+					"operator": "EQUALS",
+					"compare_value": "IDFilialProtheus"
+				}
+			}
+		},
+		{
+			"description": "parametro",
+			"alias": "parametro",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -37,8 +64,8 @@
 			]
 		},
 		{
-			"description": "Identificador",
-			"alias": "Identificador",
+			"description": "idExterno",
+			"alias": "idExterno",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -69,8 +96,8 @@
 			]
 		},
 		{
-			"description": "Valor",
-			"alias": "Valor",
+			"description": "valor",
+			"alias": "valor",
 			"is_json_extract": true,
 			"json_extract_config": {
 				"source_column": "MIH_CONFIG",
@@ -84,7 +111,7 @@
 					{
 						"alias": "conteudo",
 						"json_path": "$.ComponentContent",
-						"type": "VARCHAR(50)",
+						"type": "VARCHAR(150)",
 						"extract_field": true
 					}
 				],
@@ -93,12 +120,7 @@
 					"operator": "EQUALS",
 					"compare_value": "valor"
 				}
-			},
-			"transformations": [
-				{
-					"function": "TRIM"
-				}
-			]
+			}
 		},
 		{
 			"description": "id",
@@ -124,8 +146,8 @@
 			"column_name": "MIH.MIH_DATINC"
 		},
 		{
-			"description": "Ativo",
-			"alias": "Ativo",
+			"description": "ativo",
+			"alias": "ativo",
 			"is_physical": true,
 			"column_name": "MIH.MIH_ATIVO"
 		},
@@ -201,5 +223,10 @@
 			}
 		}
 	],
-	"view_deleted": false
+	"view_deleted": false,
+	"filters": {
+		"column": "MIH.MIH_TIPCAD",
+		"operator": "EQUALS",
+		"compare_value": "PARAMETROS"
+	}
 }
