@@ -1,0 +1,180 @@
+{
+	"table": {
+		"name": "SLK",
+		"alias": "SLK"
+	},
+	"fields": [
+		{
+			"description": "filial",
+			"alias": "filial",
+			"is_physical": true,
+			"column_name": "SLK.LK_FILIAL"
+		},
+		{
+			"description": "codigoBarra",
+			"alias": "codigoBarra",
+			"is_physical": true,
+			"column_name": "SLK.LK_CODBAR",
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "codigo",
+			"alias": "codigo",
+			"is_physical": true,
+			"column_name": "SLK.LK_CODIGO",
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "quantidade",
+			"alias": "quantidade",
+			"is_physical": true,
+			"column_name": "SLK.LK_QUANT",
+			"cast_to": "INT"
+		},
+		{
+			"description": "tipoProduto",
+			"alias": "tipoProduto",
+			"is_physical": true,
+			"column_name": "SLK.LK_TIPO"
+		},
+		{
+			"description": "dtHrAlt",
+			"alias": "dtHrAlt",
+			"is_physical": true,
+			"column_name": "SLK.LK_DTHRALT"
+		},
+		{
+			"description": "fornecedor",
+			"alias": "fornecedor",
+			"is_physical": true,
+			"column_name": "SLK.LK_FORNECE"
+		},
+		{
+			"description": "loja",
+			"alias": "loja",
+			"is_physical": true,
+			"column_name": "SLK.LK_LOJA"
+		},
+		{
+			"description": "idRetaguarda",
+			"alias": "idRetaguarda",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CONCAT",
+				"parts": [
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SLK.LK_CODBAR)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SLK.LK_CODIGO)"
+					}
+				]
+			}
+		},
+		{
+			"description": "descricao",
+			"alias": "descricao",
+			"is_physical": false,
+			"is_posicione": true,
+			"posicione_config": {
+				"target_table": "SB1",
+				"target_alias": "SB1",
+				"target_column": "SB1.B1_DESC",
+				"match_filter": {
+					"logic": "AND",
+					"conditions": [
+						{
+							"column": "SLK.LK_FILIAL",
+							"operator": "EQUALS",
+							"compare_value": "SB1.B1_FILIAL",
+							"value_type": "COLUMN"
+						},
+						{
+							"column": "SLK.LK_CODIGO",
+							"operator": "EQUALS",
+							"compare_value": "SB1.B1_COD",
+							"value_type": "COLUMN"
+						}
+					]
+				}
+			},
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"alias": "situacao",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CASE",
+				"cases": [
+					{
+						"when": {
+							"column": "SLK.D_E_L_E_T_",
+							"operator": "EQUALS",
+							"compare_value": "*"
+						},
+						"then": {
+							"value": 0,
+							"value_type": "STATIC"
+						}
+					}
+				],
+				"else": {
+					"value": 1,
+					"value_type": "STATIC"
+				}
+			}
+		},
+		{
+			"description": "IdProprietario",
+			"alias": "IdProprietario",
+			"is_physical": false,
+			"is_proprietary": true,
+			"proprietary_config": {
+				"level": 0
+			}
+		},
+		{
+			"description": "idInquilino",
+			"alias": "idInquilino",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"is_source_posicione": true,
+				"posicione_config": {
+					"target_table": "MHO",
+					"target_alias": "MHO",
+					"target_column": "MHO.MHO_CONFIG",
+					"match_filter": {
+						"column": "MHO.MHO_COD",
+						"operator": "EQUALS",
+						"value_type": "STATIC",
+						"compare_value": "PDVSYNC"
+					}
+				},
+				"root_path": "$",
+				"fields": [
+					{
+						"alias": "inquilino",
+						"json_path": "$.inquilino",
+						"type": "VARCHAR(30)",
+						"extract_field": true
+					}
+				]
+			}
+		}
+	],
+	"view_deleted": false
+}
