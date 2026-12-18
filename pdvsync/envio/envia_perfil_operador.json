@@ -4,10 +4,12 @@
 	"tipoPerfil": "&iif( self:oPublica:hasProperty('tipoPerfil'), val( self:oPublica['tipoPerfil'] ), 1)",
 	"idInquilino": "&self:oConfAssin['inquilino']",
 	"idRetaguarda": "&self:oPublica['MIH_ID']",
+	"descontoMaximoItem": "&self:oPublica['descontoMaximoItem']",
+	"descontoMaximoTotal": "&self:oPublica['descontoMaximoTotal']",
 	"idProprietario": "&LjRetComp()",
 	"loteOrigem": "&Self:cLote",
 	"configPSH": {
-		"Version": 3.2,
+		"Version": 4.0,
 		"cargaInicial": false
 	}
 }
