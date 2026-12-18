@@ -17,14 +17,33 @@
 	"atividade": "&self:oPublica['A1_ATIVIDA']",
 	"idInquilino": "&self:oConfAssin['inquilino']",
 	"idRetaguarda": "&self:oPublica['A1_COD'] + self:oPublica['A1_LOJA']",
+	"idRetaguardaGrupoCliente": "&self:oPublica['A1_GRPVEN']",
 	"dataAtualizacao": "&FwTimeStamp(6)",
 	"dataCadastro": "&FwTimeStamp( 6, StoD(self:oPublica['A1_DTCAD']) )",
+	"idRetaguardaTabelaPreco": "&self:oPublica['A1_TABELA']",
 	"idProprietario": "&LjRetComp()",
 	"loteOrigem": "&self:cLote",
+	"pendenteAnaliseCredito": "&IIF(self:oPublica:hasProperty('AI0') .AND. Len(self:oPublica['AI0']) > 0 .AND.  self:oPublica['AI0'][1]['AI0_ANACRE'] == '1', .T., .F.)",
+	"bloqueado": "&IIF(self:oPublica:hasProperty('AI0') .AND. Len(self:oPublica['AI0']) > 0 .AND. self:oPublica['AI0'][1]['AI0_BLOVEN'] == '2', .T., .F.)",
 	"sequencial": 0,
 	"enviarpnet": 0,
+	"clienteEndereco": [
+		{
+			"descricaoTipo": "Endereco Complementar",
+			"endereco": "&SubStr(FisGetEnd(self:oPublica['A1_ENDENT'], self:oPublica['A1_ESTE'])[1],1,150)",
+			"numero": "&cValToChar(FisGetEnd(self:oPublica['A1_ENDENT'], self:oPublica['A1_ESTE'])[2])",
+			"complemento": "&SubStr(FisGetEnd(self:oPublica['A1_ENDENT'], self:oPublica['A1_ESTE'])[4],1,50)",
+			"cidade": "&self:oPublica['A1_MUNE']",
+			"estado": "&self:oPublica['A1_ESTE']",
+			"cep": "&self:oPublica['A1_CEPE']",
+			"bairro": "&self:oPublica['A1_BAIRROE']",
+			"situacao": "&IIF(!Empty(self:oPublica['A1_ENDENT']) .AND. !Empty(self:oPublica['A1_BAIRROE']) .AND. !Empty(self:oPublica['A1_ESTE']) .AND. !Empty(self:oPublica['A1_MUNE']) .AND. !Empty(self:oPublica['A1_CEPE']),IIF(self:oPublica['A1_MSBLQL'] == '1' .OR. self:cEvento == '2', 0, 1),0)",
+			"tipoEndereco": 0,
+			"idRetaguarda": "&self:oPublica['A1_FILIAL'] + self:oPublica['A1_COD'] + self:oPublica['A1_LOJA']"
+		}
+	],
 	"configPSH": {
-		"Version": "2.3",
+		"Version": 4.1,
 		"cargaInicial": false
 	}
 }
