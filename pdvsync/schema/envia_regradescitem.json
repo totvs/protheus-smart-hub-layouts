@@ -1,0 +1,407 @@
+{
+	"table": {
+		"name": "MEI",
+		"alias": "MEI",
+		"schema": "public"
+	},
+	"filters": {
+				"column": "MEI.MEI_TPIMPD",
+				"operator": "EQUALS",
+				"compare_value": "I"
+	},
+	"fields": [
+		{
+			"description": "filial",
+			"column_name": "MEI.MEI_FILIAL",
+			"alias": "filial",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "codigoRegra",
+			"column_name": "MEI.MEI_CODREG",
+			"alias": "codigoRegra",
+			"is_physical": true
+		},
+		{
+			"description": "descricao",
+			"column_name": "MEI.MEI_DESCRI",
+			"alias": "descricao",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "dataInicial",
+			"alias": "dataInicial",
+			"is_physical": true,
+			"logic_operation": {
+				"type": "CASE",
+				"cases": [
+					{
+						"when": {
+							"column": "MEI.MEI_DATADE",
+							"operator": "IS_NULL_OR_EMPTY"
+						},
+						"then": {
+							"value": "CURRENT_DATE",
+							"value_type": "STATIC"
+						}
+					}
+				],
+				"else": {
+					"value": "MEI.MEI_DATADE",
+					"value_type": "COLUMN"
+				}
+			}
+		},
+		{
+			"description": "dataFinal",
+			"alias": "dataFinal",
+			"is_physical": true,
+			"logic_operation": {
+				"type": "CASE",
+				"cases": [
+					{
+						"when": {
+							"column": "MEI.MEI_DATATE",
+							"operator": "IS_NULL_OR_EMPTY"
+						},
+						"then": {
+							"value": "CURRENT_DATE",
+							"value_type": "STATIC"
+						}
+					}
+				],
+				"else": {
+					"value": "MEI.MEI_DATATE",
+					"value_type": "COLUMN"
+				}
+			}
+		},
+		{
+			"description": "horaInicial",
+			"column_name": "MEI.MEI_HORADE",
+			"alias": "horaInicial",
+			"is_physical": true
+		},
+		{
+			"description": "horaFinal",
+			"column_name": "MEI.MEI_HORATE",
+			"alias": "horaFinal",
+			"is_physical": true
+		},
+		{
+			"description": "grpClientes",
+			"column_name": "MEI.MEI_GRPVEN",
+			"alias": "grpClientes",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "tabelaPreco",
+			"column_name": "MEI.MEI_CODTAB",
+			"alias": "tabelaPreco",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "tipo",
+			"column_name": "MEI.MEI_TPIMPD",
+			"alias": "tipo",
+			"is_physical": true,
+			"is_constant": true,
+			"static_value": "I"
+		},
+		{
+			"description": "cliente",
+			"column_name": "MEI.MEI_CODCLI",
+			"alias": "cliente",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "loja",
+			"column_name": "MEI.MEI_LOJA",
+			"alias": "loja",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "ativo",
+			"column_name": "MEI.MEI_ATIVA",
+			"alias": "ativo",
+			"is_physical": true
+		},
+		{
+			"description": "condPagto",
+			"column_name": "MEI.MEI_CONDPG",
+			"alias": "condPagto",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "formPagto",
+			"column_name": "MEI.MEI_FORMPG",
+			"alias": "formPagto",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "faixaValor",
+			"column_name": "MEI.MEI_FAIXA",
+			"alias": "faixaValor",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "FORMAT_NUMBER",
+					"params": {
+						"decimals": 2,
+						"decimal_separator": ",",
+						"thousands_separator": "."
+					}
+				}
+			]
+		},
+		{
+			"description": "desconto",
+			"column_name": "MEI.MEI_PERDES",
+			"alias": "desconto",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "FORMAT_NUMBER",
+					"params": {
+						"decimals": 2,
+						"decimal_separator": ",",
+						"thousands_separator": "."
+					}
+				}
+			]
+		},
+		{
+			"description": "prioritaria",
+			"alias": "prioritaria",
+			"is_physical": false,
+			"is_posicione": true,
+			"posicione_config": {
+				"target_table": "MEJ",
+				"target_alias": "MEJ",
+				"target_column": "MEJ.MEJ_PRINUM",
+				"match_filter": {
+					"logic_group": "AND",
+					"conditions": [
+						{
+							"column": "MEJ.MEJ_CODREG",
+							"operator": "EQUALS",
+							"value_type": "COLUMN",
+							"compare_value": "MB8.MB8_CODREG"
+						},
+						{
+							"column": "MEJ.MEJ_FILIAL",
+							"operator": "EQUALS",
+							"value_type": "COLUMN",
+							"compare_value": "MB8.MB8_FILIAL"
+						}
+					]
+				}
+			}
+		},
+		{
+			"alias": "situacao",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CASE",
+				"cases": [
+					{
+						"when": {
+							"logic_group": "OR",
+							"conditions": [
+								{
+									"column": "MEI.MEI_ATIVA",
+									"operator": "EQUALS",
+									"compare_value": "1"
+								},
+								{
+									"column": "MEI.D_E_L_E_T_",
+									"operator": "EQUALS",
+									"compare_value": "*"
+								}
+							]
+						},
+						"then": {
+							"value": 0,
+							"value_type": "STATIC"
+						}
+					}
+				],
+				"else": {
+					"value": 1,
+					"value_type": "STATIC"
+				}
+			}
+		},
+		{
+			"alias": "regraDescItens",
+			"is_physical": false,
+			"is_relationship": true,
+			"relationship_config": {
+				"relationship_type": "ONE_TO_MANY",
+				"target_table": "MB8",
+				"table_alias": "MB8",
+				"parent_key": "CONCAT(MEI.MEI_FILIAL,MEI.MEI_CODREG)",
+				"child_key": "CONCAT(MB8.MB8_FILIAL,MB8.MB8_CODREG)",
+				"fields": [
+					{
+						"column_name": "MB8.MB8_REFGRD",
+						"alias": "refGrade",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "TRIM"
+							}
+						]
+					},
+					{
+						"column_name": "MB8.MB8_CODPRO",
+						"alias": "idRetaguardaProduto",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "TRIM"
+							}
+						]
+					},
+					{
+						"column_name": "MB8.MB8_DESCPR",
+						"alias": "perDesconto",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "FORMAT_NUMBER",
+								"params": {
+									"decimals": 2,
+									"decimal_separator": ",",
+									"thousands_separator": "."
+								}
+							}
+						]
+					},
+					{
+						"column_name": "MB8.MB8_DESCVL",
+						"alias": "vlrDesconto",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "FORMAT_NUMBER",
+								"params": {
+									"decimals": 2,
+									"decimal_separator": ",",
+									"thousands_separator": "."
+								}
+							}
+						]
+					},
+					{
+						"column_name": "MB8.MB8_GRUPO",
+						"alias": "idRetaguardaGrupoProduto",
+						"is_physical": true
+					},
+					{
+						"column_name": "MB8.MB8_QTDPRO",
+						"alias": "quantidadeVenda",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "FORMAT_NUMBER",
+								"params": {
+									"decimals": 2,
+									"decimal_separator": ",",
+									"thousands_separator": "."
+								}
+							}
+						]
+					},
+					{
+						"column_name": "CONCAT(TRIM(MB8.MB8_CODREG),TRIM(MB8.MB8_REFGRD))",
+						"alias": "idRetaguarda",
+						"is_physical": true,
+						"transformations": [
+							{
+								"function": "TRIM"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"description": "idInquilino",
+			"alias": "idInquilino",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"is_source_posicione": true,
+				"posicione_config": {
+					"target_table": "MHO",
+					"target_alias": "MHO",
+					"target_column": "MHO.MHO_CONFIG",
+					"match_filter": {
+						"column": "MHO.MHO_COD",
+						"operator": "EQUALS",
+						"value_type": "STATIC",
+						"compare_value": "PDVSYNC"
+					}
+				},
+				"root_path": "$",
+				"fields": [
+					{
+						"alias": "inquilino",
+						"json_path": "$.inquilino",
+						"type": "VARCHAR(30)",
+						"extract_field": true
+					}
+				]
+			}
+		},
+		{
+			"description": "idProprietario",
+			"alias": "idProprietario",
+			"is_physical": false,
+			"is_proprietary": true,
+			"proprietary_config": {
+				"level": 0
+			}
+		}
+	]
+}

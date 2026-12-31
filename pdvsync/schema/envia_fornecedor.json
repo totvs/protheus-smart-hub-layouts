@@ -1,0 +1,188 @@
+{
+	"table": {
+		"name": "SA2",
+		"alias": "SA2"
+	},
+	"fields": [
+		{
+			"description": "filial",
+			"alias": "filial",
+			"column_name": "A2_FILIAL",
+			"is_physical": true
+		},
+		{
+			"description": "codigo",
+			"alias": "codigo",
+			"column_name": "A2_COD",
+			"is_physical": true
+		},
+		{
+			"description": "loja",
+			"alias": "loja",
+			"column_name": "A2_LOJA",
+			"is_physical": true
+		},
+		{
+			"description": "razaoSocial",
+			"alias": "razaoSocial",
+			"column_name": "A2_NOME",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "nFantasia",
+			"alias": "nFantasia",
+			"column_name": "A2_NREDUZ",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "endereco",
+			"alias": "endereco",
+			"column_name": "A2_END",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "bairro",
+			"alias": "bairro",
+			"column_name": "A2_BAIRRO",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "estado",
+			"alias": "estado",
+			"column_name": "A2_EST",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "municipio",
+			"alias": "municipio",
+			"column_name": "A2_MUN",
+			"is_physical": true,
+			"transformations": [
+				{
+					"function": "TRIM"
+				}
+			]
+		},
+		{
+			"description": "cep",
+			"alias": "cep",
+			"column_name": "A2_CEP",
+			"is_physical": true
+		},
+		{
+			"description": "tipo",
+			"alias": "tipo",
+			"column_name": "A2_TIPO",
+			"is_physical": true
+		},
+		{
+			"description": "idRetaguarda",
+			"alias": "idRetaguarda",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CONCAT",
+				"parts": [
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_FILIAL)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_COD)"
+					},
+					{
+						"value_type": "COLUMN",
+						"value": "TRIM(SA2.A2_LOJA)"
+					}
+				]
+			}
+		},
+		{
+			"alias": "situacao",
+			"is_physical": false,
+			"logic_operation": {
+				"type": "CASE",
+				"cases": [
+					{
+						"when": {
+							"column": "SA2.D_E_L_E_T_",
+							"operator": "EQUALS",
+							"compare_value": "*"
+						},
+						"then": {
+							"value": 0,
+							"value_type": "STATIC"
+						}
+					}
+				],
+				"else": {
+					"value": 1,
+					"value_type": "STATIC"
+				}
+			}
+		},
+		{
+			"description": "IdProprietario",
+			"alias": "IdProprietario",
+			"is_physical": false,
+			"is_proprietary": true,
+			"proprietary_config": {
+				"level": 0
+			}
+		},
+		{
+			"description": "idInquilino",
+			"alias": "idInquilino",
+			"is_json_extract": true,
+			"json_extract_config": {
+				"is_source_posicione": true,
+				"posicione_config": {
+					"target_table": "MHO",
+					"target_alias": "MHO",
+					"target_column": "MHO.MHO_CONFIG",
+					"match_filter": {
+						"column": "MHO.MHO_COD",
+						"operator": "EQUALS",
+						"value_type": "STATIC",
+						"compare_value": "PDVSYNC"
+					}
+				},
+				"root_path": "$",
+				"fields": [
+					{
+						"alias": "inquilino",
+						"json_path": "$.inquilino",
+						"type": "VARCHAR(30)",
+						"extract_field": true
+					}
+				]
+			}
+		}
+	],
+	"view_deleted": false
+}
